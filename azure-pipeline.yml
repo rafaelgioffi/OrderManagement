@@ -1,0 +1,36 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  # Substitua pelo nome do seu Azure Container Registry se tiver
+  imageName: 'ordermanager-api:$(Build.BuildId)'
+
+stages:
+- stage: Build
+  jobs:
+  - job: BuildAndTest
+    steps:
+    - task: UseDotNet@2
+      inputs:
+        packageType: 'sdk'
+        version: '8.x'
+
+    - script: dotnet restore
+      displayName: 'Restore NuGet Packages'
+
+    - script: dotnet build --configuration $(buildConfiguration)
+      displayName: 'Build Solution'
+
+    # Task para criar a imagem Docker
+    - task: Docker@2
+      displayName: 'Build Docker Image'
+      inputs:
+        command: 'build'
+        Dockerfile: 'OrderManager.API/Dockerfile'
+        tags: |
+          $(Build.BuildId)
+          latest

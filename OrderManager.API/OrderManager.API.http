@@ -1,0 +1,6 @@
+@OrderManager.API_HostAddress = http://localhost:5298
+
+GET {{OrderManager.API_HostAddress}}/GetAll/
+Accept: application/json
+
+###

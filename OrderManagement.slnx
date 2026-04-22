@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="azure-pipeline.yml" />
+  </Folder>
+  <Project Path="OrderManager.API/OrderManager.API.csproj" />
+  <Project Path="OrderManager.Application/OrderManager.Application.csproj" />
+  <Project Path="OrderManager.Domain/OrderManager.Domain.csproj" />
+  <Project Path="OrderManager.Infrastructure/OrderManager.Infrastructure.csproj" />
+</Solution>
